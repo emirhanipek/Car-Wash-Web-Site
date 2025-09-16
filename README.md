@@ -4,7 +4,7 @@
 
 Bu proje, HTML ve CSS kullanılarak tasarlanmış, duyarlı bir araba yıkama web sitesidir. Site, kullanıcı dostu ve modern bir arayüz sunar. Kullanıcılar, sunulan hizmetler hakkında bilgi edinebilir, fiyatları görüntüleyebilir ve işletme ile iletişime geçebilir.
 
-## Özellikler
+## Özellikler -- Readme
 
 - **Duyarlı Tasarım**: Web sitesi tamamen duyarlı olup, tüm cihazlarda sorunsuz bir deneyim sunar.
 - **Hizmet Sayfaları**: Farklı araba yıkama hizmetleri için detaylı sayfalar.
