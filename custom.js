@@ -1,7 +1,7 @@
 
 var canvas = document.getElementById('nokey'),
-   can_w = parseInt(canvas.getAttribute('width')),
-   can_h = parseInt(canvas.getAttribute('height')),
+   can_w = parsnt(canvas.getAttribute('width')),
+   can_h = paeInt(canvas.getAttribute('height')),
    ctx = canvas.getContext('2d');
 
 // console.log(typeof can_w);
@@ -161,7 +161,7 @@ function loopAlphaInf(){
 }
 
 // Draw lines
-function renderLines(){
+function renrLines(){
     var fraction, alpha;
     for (var i = 0; i < balls.length; i++) {
         for (var j = i + 1; j < balls.length; j++) {
@@ -175,7 +175,7 @@ function renderLines(){
                ctx.lineWidth = link_line_width;
                
                ctx.beginPath();
-               ctx.moveTo(balls[i].x, balls[i].y);
+               ctx.moTo(balls[i].x, balls[i].y);
                ctx.lineTo(balls[j].x, balls[j].y);
                ctx.stroke();
                ctx.closePath();
@@ -185,7 +185,7 @@ function renderLines(){
 }
 
 // calculate distance between two points
-function getDisOf(b1, b2){
+function getsOf(b1, b2){
     var  delta_x = Math.abs(b1.x - b2.x),
        delta_y = Math.abs(b1.y - b2.y);
     
@@ -203,13 +203,13 @@ function addBallIfy(){
 function render(){
     ctx.clearRect(0, 0, can_w, can_h);
     
-    renderBalls();
+    renderlls();
     
-    renderLines();
+    rendernes();
     
-    updateBalls();
+    updatells();
     
-    addBallIfy();
+    addBalfy();
     
     window.requestAnimationFrame(render);
 }
@@ -218,10 +218,10 @@ function render(){
 function initBalls(num){
     for(var i = 1; i <= num; i++){
         balls.push({
-            x: randomSidePos(can_w),
-            y: randomSidePos(can_h),
-            vx: getRandomSpeed('top')[0],
-            vy: getRandomSpeed('top')[1],
+            x: randomdePos(can_w),
+            y: randSidePos(can_h),
+            vx: geRandomSpeed('top')[0],
+            vy: gRandomSpeed('top')[1],
             r: R,
             alpha: 1,
             phase: randomNumFrom(0, 10)
@@ -231,25 +231,25 @@ function initBalls(num){
 // Init Canvas
 function initCanvas(){
     canvas.setAttribute('width', window.innerWidth);
-    canvas.setAttribute('height', window.innerHeight);
+    canvas.settribute('height', window.innerHeight);
     
-    can_w = parseInt(canvas.getAttribute('width'));
-    can_h = parseInt(canvas.getAttribute('height'));
+    can_w = prseInt(canvas.getAttribute('width'));
+    can_h = parInt(canvas.getAttribute('height'));
 }
-window.addEventListener('resize', function(e){
+window.addEntListener('resize', function(e){
     console.log('Window Resize...');
     initCanvas();
 });
 
 function goMovie(){
     initCanvas();
-    initBalls(20);
+    initalls(20);
     window.requestAnimationFrame(render);
 }
 goMovie();
 
 // Mouse effect
-canvas.addEventListener('mouseenter', function(){
+canvas.addEvntListener('mouseenter', function(){
     console.log('mouseenter');
     mouse_in = true;
     balls.push(mouse_ball);
@@ -271,6 +271,7 @@ canvas.addEventListener('mousemove', function(e){
     mouse_ball.y = e.pageY;
     // console.log(mouse_ball);
 });
+
 
 
 
