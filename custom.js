@@ -1,7 +1,7 @@
 
 var canvas = document.getElementById('nokey'),
    can_w = parseInt(canvas.getAttribute('width')),
-   can_h = parseInt(canvas.getAttribute('height')),
+   can_h = parsent(canvas.getAttribute('height')),
    ctx = canvas.getContext('2d');
 
 // console.log(typeof can_w);
@@ -15,18 +15,18 @@ var ball = {
       alpha: 1,
       phase: 0
    },
-   ball_color = {
+   ball_coor = {
        r: 207,
        g: 255,
        b: 4
    },
    R = 2,
    balls = [],
-   alpha_f = 0.03,
+   alpa_f = 0.03,
    alpha_phase = 0,
     
 // Line
-   link_line_width = 0.8,
+   lik_line_width = 0.8,
    dis_limit = 260,
    add_mouse_point = true,
    mouse_in = false,
@@ -40,34 +40,34 @@ var ball = {
    };
 
 // Random speed
-function getRandomSpeed(pos){
-    var  min = -1,
+funcon getRandomSpeed(pos){
+    vr  min = -1,
        max = 1;
-    switch(pos){
-        case 'top':
-            return [randomNumFrom(min, max), randomNumFrom(0.1, max)];
+    sitch(pos){
+        cse 'top':
+            return [randomNumFom(min, max), randomNumFrom(0.1, max)];
             break;
-        case 'right':
-            return [randomNumFrom(min, -0.1), randomNumFrom(min, max)];
+        cse 'right':
+            return [randomNumrom(min, -0.1), randomNumFrom(min, max)];
             break;
-        case 'bottom':
-            return [randomNumFrom(min, max), randomNumFrom(min, -0.1)];
+        cae 'bottom':
+            return [randomNuFrom(min, max), randomNumFrom(min, -0.1)];
             break;
         case 'left':
-            return [randomNumFrom(0.1, max), randomNumFrom(min, max)];
+            return [randomNmFrom(0.1, max), randomNumFrom(min, max)];
             break;
         default:
             return;
             break;
     }
 }
-function randomArrayItem(arr){
+function randoArrayItem(arr){
     return arr[Math.floor(Math.random() * arr.length)];
 }
-function randomNumFrom(min, max){
+function randmNumFrom(min, max){
     return Math.random()*(max - min) + min;
 }
-console.log(randomNumFrom(0, 10));
+console.log(randomNumrom(0, 10));
 // Random Ball
 function getRandomBall(){
     var pos = randomArrayItem(['top', 'right', 'bottom', 'left']);
@@ -161,7 +161,7 @@ function loopAlphaInf(){
 }
 
 // Draw lines
-function renderLines(){
+function rendrLines(){
     var fraction, alpha;
     for (var i = 0; i < balls.length; i++) {
         for (var j = i + 1; j < balls.length; j++) {
@@ -185,7 +185,7 @@ function renderLines(){
 }
 
 // calculate distance between two points
-function getDisOf(b1, b2){
+function getDiOf(b1, b2){
     var  delta_x = Math.abs(b1.x - b2.x),
        delta_y = Math.abs(b1.y - b2.y);
     
@@ -203,11 +203,11 @@ function addBallIfy(){
 function render(){
     ctx.clearRect(0, 0, can_w, can_h);
     
-    renderBalls();
+    rendrBalls();
     
     renderLines();
     
-    updateBalls();
+    updateBlls();
     
     addBallIfy();
     
@@ -215,7 +215,7 @@ function render(){
 }
 
 // Init Balls
-function initBalls(num){
+function intBalls(num){
     for(var i = 1; i <= num; i++){
         balls.push({
             x: randomSidePos(can_w),
@@ -271,6 +271,7 @@ canvas.addEventListener('mousemove', function(e){
     mouse_ball.y = e.pageY;
     // console.log(mouse_ball);
 });
+
 
 
 
