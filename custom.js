@@ -1,4 +1,3 @@
-
 var canvas = document.getElementById('nokey'),
    can_w = parseInt(canvas.getAttribute('width')),
    can_h = parseInt(canvas.getAttribute('height')),
@@ -166,7 +165,7 @@ function renderLines(){
     for (var i = 0; i < balls.length; i++) {
         for (var j = i + 1; j < balls.length; j++) {
            
-           fraction = getDisOf(balls[i], balls[j]) / dis_limit;
+           fraction = getDistanceOf(balls[i], balls[j]) / dis_limit;
             
            if(fraction < 1){
                alpha = (1 - fraction).toString();
@@ -185,7 +184,7 @@ function renderLines(){
 }
 
 // calculate distance between two points
-function getDisOf(b1, b2){
+function getDistanceOf(b1, b2){
     var  delta_x = Math.abs(b1.x - b2.x),
        delta_y = Math.abs(b1.y - b2.y);
     
@@ -193,7 +192,7 @@ function getDisOf(b1, b2){
 }
 
 // add balls if there a little balls
-function addBallIfy(){
+function addBallIfNeeded(){
     if(balls.length < 20){
         balls.push(getRandomBall());
     }
@@ -209,7 +208,7 @@ function render(){
     
     updateBalls();
     
-    addBallIfy();
+    addBallIfNeeded();
     
     window.requestAnimationFrame(render);
 }
@@ -271,10 +270,3 @@ canvas.addEventListener('mousemove', function(e){
     mouse_ball.y = e.pageY;
     // console.log(mouse_ball);
 });
-
-
-
-
-
-
-
