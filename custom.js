@@ -1,10 +1,7 @@
-
 var canvas = document.getElementById('nokey'),
    can_w = parseInt(canvas.getAttribute('width')),
    can_h = parseInt(canvas.getAttribute('height')),
    ctx = canvas.getContext('2d');
-
-// console.log(typeof can_w);
 
 var ball = {
       x: 0,
@@ -14,11 +11,6 @@ var ball = {
       r: 0,
       alpha: 1,
       phase: 0
-   },
-   ball_color = {
-       r: 207,
-       g: 255,
-       b: 4
    },
    R = 2,
    balls = [],
@@ -41,7 +33,7 @@ var ball = {
 
 // Random speed
 function getRandomSpeed(pos){
-    var  min = -1,
+    var min = -1,
        max = 1;
     switch(pos){
         case 'top':
@@ -67,7 +59,7 @@ function randomArrayItem(arr){
 function randomNumFrom(min, max){
     return Math.random()*(max - min) + min;
 }
-console.log(randomNumFrom(0, 10));
+
 // Random Ball
 function getRandomBall(){
     var pos = randomArrayItem(['top', 'right', 'bottom', 'left']);
@@ -126,7 +118,7 @@ function randomSidePos(length){
 function renderBalls(){
     Array.prototype.forEach.call(balls, function(b){
        if(!b.hasOwnProperty('type')){
-           ctx.fillStyle = 'rgba('+ball_color.r+','+ball_color.g+','+ball_color.b+','+b.alpha+')';
+           ctx.fillStyle = 'rgba(207,255,4,'+b.alpha+')';
            ctx.beginPath();
            ctx.arc(b.x, b.y, R, 0, Math.PI*2, true);
            ctx.closePath();
@@ -149,15 +141,9 @@ function updateBalls(){
         // alpha change
         b.phase += alpha_f;
         b.alpha = Math.abs(Math.cos(b.phase));
-        // console.log(b.alpha);
     });
     
     balls = new_balls.slice(0);
-}
-
-// loop alpha
-function loopAlphaInf(){
-    
 }
 
 // Draw lines
@@ -166,7 +152,7 @@ function renderLines(){
     for (var i = 0; i < balls.length; i++) {
         for (var j = i + 1; j < balls.length; j++) {
            
-           fraction = getDisOf(balls[i], balls[j]) / dis_limit;
+           fraction = getDistanceOf(balls[i], balls[j]) / dis_limit;
             
            if(fraction < 1){
                alpha = (1 - fraction).toString();
@@ -185,7 +171,7 @@ function renderLines(){
 }
 
 // calculate distance between two points
-function getDisOf(b1, b2){
+function getDistanceOf(b1, b2){
     var  delta_x = Math.abs(b1.x - b2.x),
        delta_y = Math.abs(b1.y - b2.y);
     
@@ -255,7 +241,6 @@ canvas.addEventListener('mouseenter', function(){
     balls.push(mouse_ball);
 });
 canvas.addEventListener('mouseleave', function(){
-    console.log('mouseleave');
     mouse_in = false;
     var new_balls = [];
     Array.prototype.forEach.call(balls, function(b){
@@ -269,12 +254,4 @@ canvas.addEventListener('mousemove', function(e){
     var e = e || window.event;
     mouse_ball.x = e.pageX;
     mouse_ball.y = e.pageY;
-    // console.log(mouse_ball);
 });
-
-
-
-
-
-
-
