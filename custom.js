@@ -146,11 +146,6 @@ function updateBalls(){
     balls = new_balls.slice(0);
 }
 
-// loop alpha
-function loopAlphaInf(){
-    
-}
-
 // Draw lines
 function renderLines(){
     var fraction, alpha;
@@ -246,7 +241,6 @@ canvas.addEventListener('mouseenter', function(){
     balls.push(mouse_ball);
 });
 canvas.addEventListener('mouseleave', function(){
-    console.log('mouseleave');
     mouse_in = false;
     var new_balls = [];
     Array.prototype.forEach.call(balls, function(b){
